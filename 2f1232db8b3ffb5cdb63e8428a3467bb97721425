@@ -1,0 +1,39 @@
+{
+  "@context": "0field://metatrom-ag/Continuity/workbench.jsonld",
+  "@id": "0field://metatrom-ag/deno@refs/notes/continuity:2f1232db8b3ffb5cdb63e8428a3467bb97721425",
+  "@type": "Note",
+  "modelVersion": "0.9.1",
+  "commit": {
+    "@id": "0field://metatrom-ag/deno@2f1232db8b3ffb5cdb63e8428a3467bb97721425"
+  },
+  "takes": [
+    {
+      "@type": "Take",
+      "scene": "metatrom/tla-fixes stacks denoland/deno#37262 and #37260 for metatrom's own use; Philipp asked to keep it updated with the rebased PRs.",
+      "decided": [
+        {
+          "@type": "Decision",
+          "text": "rebuilt on 4ffa8df36 (#37262 rebased) with 956e2cef8 (#37260 rebased) cherry-picked; tests.rs taken from the old stack 1e4c8b8f8, since upstream left that file untouched. deno_core modules:: tests: 59 passed.",
+          "by": "Claude",
+          "governs": [
+            {
+              "@id": "0field://github:metatrom-ag/deno/issues/37262"
+            },
+            {
+              "@id": "0field://github:metatrom-ag/deno/issues/37260"
+            },
+            {
+              "@id": "0field://metatrom-ag/deno@4ffa8df36"
+            },
+            {
+              "@id": "0field://metatrom-ag/deno@956e2cef8"
+            },
+            {
+              "@id": "0field://metatrom-ag/deno@1e4c8b8f8"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
