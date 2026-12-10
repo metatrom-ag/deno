@@ -1,0 +1,27 @@
+{
+  "@context": "0field://metatrom-ag/Continuity/workbench.jsonld",
+  "@id": "0field://metatrom-ag/deno@refs/notes/continuity:956e2cef8f504de0a71e7fc4bb28f245c145afb9",
+  "@type": "Note",
+  "modelVersion": "0.9.1",
+  "commit": {
+    "@id": "0field://metatrom-ag/deno@956e2cef8f504de0a71e7fc4bb28f245c145afb9"
+  },
+  "takes": [
+    {
+      "@type": "Take",
+      "scene": "PR denoland/deno#37260 went CONFLICTING after upstream's V8 15.8 update (#37269); Philipp asked to update both open PRs.",
+      "decided": [
+        {
+          "@type": "Decision",
+          "text": "rebased onto upstream main cb3de5974; the conflict was the V8 API move from `handle.open(scope)` to `v8::Local::new(scope, &handle)` — kept the PR's partition logic, written in the new API, rustfmt'd.",
+          "by": "Claude",
+          "governs": [
+            {
+              "@id": "0field://metatrom-ag/deno@cb3de5974"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
