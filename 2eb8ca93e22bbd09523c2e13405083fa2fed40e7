@@ -1,0 +1,51 @@
+{
+  "@context": "0field://metatrom-ag/Continuity/workbench.jsonld",
+  "@id": "0field://metatrom-ag/deno@refs/notes/continuity:2eb8ca93e22bbd09523c2e13405083fa2fed40e7",
+  "@type": "Note",
+  "modelVersion": "0.9.1",
+  "commit": {
+    "@id": "0field://metatrom-ag/deno@2eb8ca93e22bbd09523c2e13405083fa2fed40e7"
+  },
+  "takes": [
+    {
+      "@type": "Take",
+      "scene": "Chris (chrda81) reported on metatrom-ag/Manu#535 (2026-12-02) that the stopgap v2.9.8-metatrom.1 panics in Manu's NodeKernel.test.ts with \"RefCell already borrowed\" at libs/core/modules/map.rs:191; official 2.9.8 passes. Philipp asked to fix it before informing Chris.",
+      "decided": [
+        {
+          "@type": "Decision",
+          "text": "reproduce and fix the panic, then rebuild the stopgap and tell Chris — rather than only reporting the rebase.",
+          "by": "Philipp"
+        },
+        {
+          "@type": "Decision",
+          "text": "cause is upstream's resolve_tla_waiters (since #36677) holding `data.borrow()` from its if-let chain across perform_microtask_checkpoint; next_load_id's borrow_mut panics when resumed code import()s an unloaded module. #37260 makes it reachable by registering waiters while another import settles. Fix: read the module handle before the if-let.",
+          "by": "Claude",
+          "governs": [
+            {
+              "@id": "0field://github:metatrom-ag/deno/issues/36677"
+            },
+            {
+              "@id": "0field://github:metatrom-ag/deno/issues/37260"
+            }
+          ]
+        },
+        {
+          "@type": "Decision",
+          "text": "a separate commit on #37260 rather than amending, so upstream reviewers see the delta.",
+          "by": "Claude",
+          "governs": [
+            {
+              "@id": "0field://github:metatrom-ag/deno/issues/37260"
+            }
+          ]
+        }
+      ],
+      "discussed": [
+        {
+          "@type": "Point",
+          "text": "Evidence: the new test panicked identically without the fix and passes with it; deno_core modules:: 59 passed. Manu origin/main 8514bbbe NodeKernel.test.ts on a debug build: unfixed stack panics at the same line; fixed stack has no panic, the re-import step passes, and only the two steps pinning official 2.9.8's refusal fail (\"Missing expected rejection\"), as the fixes intend."
+        }
+      ]
+    }
+  ]
+}
