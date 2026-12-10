@@ -1,0 +1,30 @@
+{
+  "@context": "0field://metatrom-ag/Continuity/workbench.jsonld",
+  "@id": "0field://metatrom-ag/deno@refs/notes/continuity:d8f9fa415490f8cf137b494670be9277fcf39c3e",
+  "@type": "Note",
+  "modelVersion": "0.9.1",
+  "commit": {
+    "@id": "0field://metatrom-ag/deno@d8f9fa415490f8cf137b494670be9277fcf39c3e"
+  },
+  "takes": [
+    {
+      "@type": "Take",
+      "scene": "metatrom/tla-fixes takes the panic fix 2eb8ca93e from #37260's branch, for the stopgap Chris uses.",
+      "decided": [
+        {
+          "@type": "Decision",
+          "text": "cherry-picked 2eb8ca93e onto 2f1232db8; deno_core modules:: tests pass on the stack.",
+          "by": "Claude",
+          "governs": [
+            {
+              "@id": "0field://metatrom-ag/deno@2eb8ca93e"
+            },
+            {
+              "@id": "0field://metatrom-ag/deno@2f1232db8"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
