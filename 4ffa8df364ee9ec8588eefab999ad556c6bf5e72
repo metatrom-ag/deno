@@ -1,0 +1,27 @@
+{
+  "@context": "0field://metatrom-ag/Continuity/workbench.jsonld",
+  "@id": "0field://metatrom-ag/deno@refs/notes/continuity:4ffa8df364ee9ec8588eefab999ad556c6bf5e72",
+  "@type": "Note",
+  "modelVersion": "0.9.1",
+  "commit": {
+    "@id": "0field://metatrom-ag/deno@4ffa8df364ee9ec8588eefab999ad556c6bf5e72"
+  },
+  "takes": [
+    {
+      "@type": "Take",
+      "scene": "PR denoland/deno#37262 went CONFLICTING after upstream's V8 15.8 update (#37269); Philipp asked to update both open PRs.",
+      "decided": [
+        {
+          "@type": "Decision",
+          "text": "rebased onto upstream main cb3de5974; the conflict was the V8 API move from `handle.open(scope)` to `v8::Local::new(scope, &handle)` — kept the PR's is_evaluating guard, written in the new API, rustfmt'd.",
+          "by": "Claude",
+          "governs": [
+            {
+              "@id": "0field://metatrom-ag/deno@cb3de5974"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
